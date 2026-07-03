@@ -1,0 +1,33 @@
+<!-- ... existing code ... -->
+                const formData = new FormData();
+                for (const key in data) {
+                    formData.append(key, data[key]);
+                }
+
+                // ⚠️ សំខាន់៖ លោកអ្នកត្រូវយក Web App URL ពី Google Sheet មកជំនួសនៅទីនេះ
+                const scriptURL = 'https://script.google.com/macros/s/AKfycbzeCdS76j7th1bE8DQYBV31l2dl77bAC0DpmfRkv3SvfnqSSNyqGFqpYV_LLtxmU32J5w/exec'; 
+
+                // បញ្ជូនទិន្នន័យដោយបន្ថែម mode: 'no-cors' ដើម្បីកុំឱ្យ Browser Block
+                fetch(scriptURL, { method: 'POST', body: formData, mode: 'no-cors' })
+                    .then(response => {
+                        submitBtn.innerHTML = 'បញ្ជូនជោគជ័យ ✅';
+                        submitBtn.classList.replace('bg-blue-600', 'bg-green-600');
+                        submitBtn.classList.replace('hover:bg-blue-700', 'hover:bg-green-700');
+                        submitBtn.classList.replace('border-blue-400', 'border-green-400');
+                        
+                        submitStatus.className = 'mt-4 text-base font-bold text-green-800 block bg-green-50 border-2 border-green-300 px-6 py-4 rounded-xl text-center shadow-sm';
+                        submitStatus.innerHTML = `
+                            <div class="mb-2">កិច្ចការរបស់អ្នកត្រូវបានបញ្ជូនទៅកាន់លោកគ្រូរួចរាល់! 🎉</div>
+                            <div class="text-lg">ពិន្ទុសរុបរបស់អ្នកគឺ៖ <span class="text-2xl text-green-700 bg-white px-4 py-1 rounded-lg shadow-sm border border-green-200 ml-2">${totalScore} / 8</span></div>
+                        `;
+                    })
+                    .catch(error => {
+                        console.error('Error!', error.message);
+                        if(scriptURL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE') {
+                           submitBtn.innerHTML = 'ចាំបាច់ត្រូវដាក់ Web App URL ⚠️';
+<!-- ... existing code ... -->
+```
+
+**ចំណាំ៖** 
+១. ពេលនេះទិន្នន័យគួរតែអាចលោតចូលក្នុង Google Sheet របស់លោកអ្នកហើយ។
+២. សូមប្រាកដថាពេលលោកអ្នក Deploy App Script ក្នុង Google Sheet ត្រង់កន្លែង **Who has access** លោកអ្នកបានជ្រើសរើសយកពាក្យថា **Anyone** (នរណាក៏បាន) ដើម្បីអនុញ្ញាតឱ្យសិស្សអាចបញ្ជូនទិន្នន័យចូលបាន។
